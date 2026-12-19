@@ -118,21 +118,33 @@ const MAX_CLONES = 120, TTL = 30000;
 // o anfitrião conta-lhe os tiros, os acertos e os tiros na cabeça, e o servidor os abates e as mortes. No fim, comparam-se com os do jogador real:
 // acertou mais do que ele, a mira (aim) baixa; acertou menos, sobe. Ganhou mais duelos do que ele costuma, o ritmo (pace: reação e pausas entre rajadas) abranda.
 // Passos de no máximo ±12 % por ronda, para uma ronda de sorte ou azar não o fazer oscilar. Fica em data/profiles.json (PF.botCal).
-const CAL_SHOTS = 15, CAL_DUELS = 3, CAL_STEP = 0.12, AIM = [0.4, 2.5], PACE = [0.6, 1.6];
+// Passo de cada ronda: até ±12 % perto do alvo e até ±30 % quando o bot ainda está longe (mais de 25 % de diferença), para não levar dezenas de rondas a lá chegar.
+// Decide-se pela média das rondas do bot (c.acc, c.kd), não só pela última, para o ruído de uma ronda não o fazer saltar.
+// A reação do bot fica perto da do jogador (o ritmo só a mexe um pouco: pace^0,3); o K/D acerta-se sobretudo pela pausa entre rajadas e pela rapidez com que a mira assenta (settle).
+// Se o ritmo já está no limite e o K/D continua longe, a diferença passa para a mira.
+const CAL_SHOTS = 15, CAL_DUELS = 3, CAL_STEP = 0.12, CAL_FAR = 0.3, AIM = [0.3, 4], PACE = [0.5, 2.5];
 const targetKd = (s, T) => (s && s.kd !== undefined ? s.kd : T ? T.totalKills / Math.max(1, T.totalDeaths) : undefined);
+const stepOf = (x) => { const far = Math.abs(Math.log(x)) > 0.22; return clamp(x, 1 - (far ? CAL_FAR : CAL_STEP), 1 + (far ? CAL_FAR : CAL_STEP)); };
 function calibrate(old, f, s, T) { // old = p.botCal; f = { sf, sh, hh, k, d } desta ronda do bot; s = playstyle e T = stats do jogador real. Devolve o botCal novo (ou o antigo, se a ronda não chegou)
   const acc = f.sf >= CAL_SHOTS ? clamp(f.sh / f.sf, 0, 1) : undefined, kd = f.k + f.d >= CAL_DUELS ? f.k / Math.max(1, f.d) : undefined;
   if (acc === undefined && kd === undefined) return old || null;
-  const c = { aim: 1, pace: 1, r: 0, ...(old || {}) }, w = Math.max(WEIGHT, 1 / (c.r + 1)), ema = (a, b) => r3(a === undefined ? b : a + (b - a) * w), step = (x) => clamp(x, 1 - CAL_STEP, 1 + CAL_STEP);
+  const c = { aim: 1, pace: 1, r: 0, ...(old || {}) }, w = Math.max(0.4, 1 / (c.r + 1)), ema = (a, b) => r3(a === undefined ? b : a + (b - a) * w);
   if (acc !== undefined) {
     c.acc = ema(c.acc, acc); if (f.sh >= 5) c.hs = ema(c.hs, clamp(f.hh / f.sh, 0, 1));
-    if (s && s.accuracy !== undefined) c.aim = r3(clamp(c.aim * step(Math.sqrt((s.accuracy + 0.03) / (acc + 0.03))), AIM[0], AIM[1])); // +0,03: uma ronda a 0 % não o põe a acertar tudo
+    if (s && s.accuracy !== undefined) c.aim = r3(clamp(c.aim * stepOf(Math.pow((s.accuracy + 0.02) / (c.acc + 0.02), 0.85)), AIM[0], AIM[1])); // +0,02: uma ronda a 0 % não o põe a acertar tudo
   }
   const tk = targetKd(s, T);
-  if (kd !== undefined) { c.kd = ema(c.kd, kd); if (tk !== undefined) c.pace = r3(clamp(c.pace * step(Math.pow((tk + 0.15) / (kd + 0.15), 0.3)), PACE[0], PACE[1])); }
+  if (kd !== undefined) {
+    c.kd = ema(c.kd, kd);
+    if (tk !== undefined) {
+      const x = Math.pow((tk + 0.15) / (c.kd + 0.15), 0.5), p0 = c.pace; c.pace = r3(clamp(c.pace * stepOf(x), PACE[0], PACE[1]));
+      const left = x * p0 / c.pace, roomAim = !s || s.accuracy === undefined || c.acc === undefined || (left > 1 ? c.acc < s.accuracy * 1.1 : c.acc > s.accuracy * 0.9); if (roomAim && Math.abs(Math.log(left)) > 0.1) c.aim = r3(clamp(c.aim * clamp(Math.sqrt(left), 0.9, 1.12), AIM[0], AIM[1])); // o ritmo bateu no limite: o resto vai para a mira (sem passar muito da precisão do jogador)
+    }
+  }
   c.r++; c.at = Date.now(); return c;
 }
-const withCal = (P, cal) => (cal ? { ...P, aimCal: r3(clamp(+cal.aim || 1, AIM[0], AIM[1])), reactionMs: Math.round(clamp(P.reactionMs / (+cal.pace || 1), 150, 1500)), firePause: r2(clamp(P.firePause / (+cal.pace || 1), 0.4, 2)) } : P);
+const withCal = (P, cal) => { if (!cal) return P; const pc = +cal.pace || 1;
+  return { ...P, aimCal: r3(clamp(+cal.aim || 1, AIM[0], AIM[1])), reactionMs: Math.round(clamp(P.reactionMs / Math.pow(pc, 0.3), 150, 1500)), firePause: r2(clamp(P.firePause / pc, 0.3, 2)), settle: r2(clamp(pc, 0.5, 2.5)) }; };
 function clone(p) { // p = PF.players(): { key, name, outfitId, sex, stats, playstyle, botCal } (+ o clone profundo de server/botDna.js)
   const s = p.playstyle || {}, T = p.stats, career = T.totalKills / Math.max(1, T.totalDeaths), kd = s.kd !== undefined ? s.kd : career;
   const calibrated = (s.r | 0) >= CAL_ROUNDS || (s.k | 0) >= CAL_KILLS, w = calibrated ? 1 : Math.max((s.r | 0) / CAL_ROUNDS, (s.k | 0) / CAL_KILLS);
