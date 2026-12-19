@@ -93,7 +93,7 @@ function params(s, kd) { // métricas -> como o bot joga. Velocidades nunca acim
   const low = s.duelLow === undefined ? -1 : 1.2 * s.duelLow, pz = low < 0 ? 0 : (s.proneRatio || 0) / Math.max(0.01, (s.proneRatio || 0) + (s.crouchRatio || 0)); // baixar-se a combater manda sobre a média da ronda toda
   const k = clamp(0.6 * sk + 0.4 * clamp(ac, 0, 1), 0, 1); // k: 0 = fraco, 0,45 = médio, 1 = ás
   return { speed: r3(clamp(0.56 + 0.14 * k, 0.5, 0.72)), strafeCadence: r2(clamp(0.6 + 1.5 * v(s.strafeRate, 0.3), 0.5, 2.6)), crouchChance: r2(clamp(low < 0 ? 1.3 * v(s.crouchRatio, 0.08) : low * (1 - pz), 0, 0.8)), proneChance: r2(clamp(low < 0 ? 1.2 * v(s.proneRatio, 0) : low * pz, 0, 0.6)),
-    aimSpread: r3(k < 0.45 ? 0.075 - 0.03 * k / 0.45 : 0.045 - 0.017 * (k - 0.45) / 0.55), reactionMs: Math.round(clamp(v(s.reactionMs, k < 0.45 ? 850 - 350 * k / 0.45 : 500 - 260 * (k - 0.45) / 0.55), 200, 1500)),
+    aimSpread: r3(k < 0.45 ? 0.075 - 0.03 * k / 0.45 : 0.045 - 0.017 * (k - 0.45) / 0.55), reactionMs: Math.round(clamp(s.reactionMs === undefined ? (k < 0.45 ? 850 - 350 * k / 0.45 : 500 - 260 * (k - 0.45) / 0.55) : 0.55 * s.reactionMs, 180, 1200)), // o jogador mede-se até ao 1.º tiro (ver, virar, apontar); ao bot ainda se soma a viragem: começa em 55 % e a calibração (rx) acerta
     burst: r2(clamp(v(s.burstLen, 3 + 2 * k), 1, 10)), firePause: r2(1.5 - 0.95 * k), headshot: r2(clamp(v(s.headshotRate, 0.1), 0.02, 0.3)),
     preferredRange: r2(clamp(v(s.killRange, v(s.avgKillDist, s.proneRatio >= 0.15 ? 2.2 : s.sprintRatio >= 0.3 ? 0.9 : 1.4)), 0.6, 3)), sprintChance: r2(clamp(1.6 * v(s.sprintRatio, 0.15), 0, 0.9)),
     dropShot: r2(clamp(v(s.dropShotRate, 0.08), 0, 0.9)), peek: r2(clamp(v(s.peekAggression, 0.5), 0, 1)), reloadCover: r2(clamp(v(s.reloadCoverPct, 0.2 + 0.5 * k), 0, 1)),
@@ -120,31 +120,37 @@ const MAX_CLONES = 120, TTL = 30000;
 // Passos de no máximo ±12 % por ronda, para uma ronda de sorte ou azar não o fazer oscilar. Fica em data/profiles.json (PF.botCal).
 // Passo de cada ronda: até ±12 % perto do alvo e até ±30 % quando o bot ainda está longe (mais de 25 % de diferença), para não levar dezenas de rondas a lá chegar.
 // Decide-se pela média das rondas do bot (c.acc, c.kd), não só pela última, para o ruído de uma ronda não o fazer saltar.
-// A reação do bot fica perto da do jogador (o ritmo só a mexe um pouco: pace^0,3); o K/D acerta-se sobretudo pela pausa entre rajadas e pela rapidez com que a mira assenta (settle).
-// Se o ritmo já está no limite e o K/D continua longe, a diferença passa para a mira.
-const CAL_SHOTS = 15, CAL_DUELS = 3, CAL_STEP = 0.12, CAL_FAR = 0.3, AIM = [0.3, 4], PACE = [0.5, 2.5];
+// A reação calibra-se pelo tempo até ao 1.º tiro, medido igual ao jogador e ao bot (rx). O K/D acerta-se pela pausa entre rajadas e pela rapidez com que a mira assenta (pace → settle).
+// Se o ritmo já está no limite e o K/D continua longe, a diferença passa para a mira e depois para a reação, sem se afastarem muito das tuas.
+const CAL_SHOTS = 15, CAL_DUELS = 3, CAL_STEP = 0.12, CAL_FAR = 0.3, AIM = [0.3, 4], PACE = [0.5, 4], RX = [0.25, 2];
 const targetKd = (s, T) => (s && s.kd !== undefined ? s.kd : T ? T.totalKills / Math.max(1, T.totalDeaths) : undefined);
 const stepOf = (x) => { const far = Math.abs(Math.log(x)) > 0.22; return clamp(x, 1 - (far ? CAL_FAR : CAL_STEP), 1 + (far ? CAL_FAR : CAL_STEP)); };
-function calibrate(old, f, s, T) { // old = p.botCal; f = { sf, sh, hh, k, d } desta ronda do bot; s = playstyle e T = stats do jogador real. Devolve o botCal novo (ou o antigo, se a ronda não chegou)
-  const acc = f.sf >= CAL_SHOTS ? clamp(f.sh / f.sf, 0, 1) : undefined, kd = f.k + f.d >= CAL_DUELS ? f.k / Math.max(1, f.d) : undefined;
-  if (acc === undefined && kd === undefined) return old || null;
-  const c = { aim: 1, pace: 1, r: 0, ...(old || {}) }, w = Math.max(0.4, 1 / (c.r + 1)), ema = (a, b) => r3(a === undefined ? b : a + (b - a) * w);
-  if (acc !== undefined) {
-    c.acc = ema(c.acc, acc); if (f.sh >= 5) c.hs = ema(c.hs, clamp(f.hh / f.sh, 0, 1));
-    if (s && s.accuracy !== undefined) c.aim = r3(clamp(c.aim * stepOf(Math.pow((s.accuracy + 0.02) / (c.acc + 0.02), 0.85)), AIM[0], AIM[1])); // +0,02: uma ronda a 0 % não o põe a acertar tudo
-  }
-  const tk = targetKd(s, T);
-  if (kd !== undefined) {
-    c.kd = ema(c.kd, kd);
-    if (tk !== undefined) {
-      const x = Math.pow((tk + 0.15) / (c.kd + 0.15), 0.5), p0 = c.pace; c.pace = r3(clamp(c.pace * stepOf(x), PACE[0], PACE[1]));
-      const left = x * p0 / c.pace, roomAim = !s || s.accuracy === undefined || c.acc === undefined || (left > 1 ? c.acc < s.accuracy * 1.1 : c.acc > s.accuracy * 0.9); if (roomAim && Math.abs(Math.log(left)) > 0.1) c.aim = r3(clamp(c.aim * clamp(Math.sqrt(left), 0.9, 1.12), AIM[0], AIM[1])); // o ritmo bateu no limite: o resto vai para a mira (sem passar muito da precisão do jogador)
+function calibrate(old, f, s, T) { // old = p.botCal; f = { sf, sh, hh, k, d, rt, rn } desta ronda do bot; s = playstyle e T = stats do jogador real. Devolve o botCal novo (ou o antigo, se a ronda não chegou)
+  const acc = f.sf >= CAL_SHOTS ? clamp(f.sh / f.sf, 0, 1) : undefined, kd = f.k + f.d >= CAL_DUELS ? f.k / Math.max(1, f.d) : undefined, rt = f.rn >= 3 ? f.rt / f.rn : undefined;
+  if (acc === undefined && kd === undefined && rt === undefined) return old || null;
+  const c = { aim: 1, pace: 1, rx: 1, r: 0, ...(old || {}) }, w = Math.max(0.4, 1 / (c.r + 1)), ema = (a, b) => r3(a === undefined ? b : a + (b - a) * w);
+  if (acc !== undefined) { c.acc = ema(c.acc, acc); if (f.sh >= 5) c.hs = ema(c.hs, clamp(f.hh / f.sh, 0, 1)); }
+  if (rt !== undefined) c.rt = Math.round(c.rt === undefined ? rt : c.rt + (rt - c.rt) * w); // tempo até ao 1.º tiro, medido da mesma forma ao jogador (reactionMs) e ao bot
+  if (kd !== undefined) c.kd = r3(c.kd === undefined ? kd : c.kd + (kd - c.kd) * clamp((f.k + f.d) / 60, 0.15, w)); // o K/D de uma ronda varia muito: pesa conforme o número de duelos
+  const tk = targetKd(s, T), gap = tk !== undefined && c.kd !== undefined ? (tk + 0.15) / (c.kd + 0.15) : 1; // gap > 1: o bot ainda está mais fraco do que tu
+  // mira e reação ficam perto das tuas (precisão entre 80 % e 150 % da tua, reação entre 50 % e 140 %); dentro disso manda o K/D. Só se puxam para as tuas quando o K/D já está certo
+  const band = (v, me, lo, hi, e) => (v > me * hi ? Math.pow(me * hi / v, e) : v < me * lo ? Math.pow(me * lo / v, e) : gap > 0.87 && gap < 1.15 ? Math.pow(me / v, e / 2) : 1);
+  if (acc !== undefined && s && s.accuracy !== undefined) c.aim = r3(clamp(c.aim * stepOf(band(c.acc + 0.02, s.accuracy + 0.02, 0.8, 1.5, 0.85)), AIM[0], AIM[1])); // +0,02: uma ronda a 0 % não o põe a acertar tudo
+  if (c.rt !== undefined && s && s.reactionMs !== undefined) c.rx = r3(clamp(c.rx * stepOf(band(Math.max(150, c.rt), s.reactionMs, 0.5, 1.4, 0.9)), RX[0], RX[1]));
+  if (kd !== undefined && tk !== undefined) {
+    const x = Math.pow(gap, 0.5), p0 = c.pace; c.pace = r3(clamp(c.pace * stepOf(x), PACE[0], PACE[1]));
+    const left = x * p0 / c.pace; // o ritmo bateu no limite: o resto reparte-se pela mira (até 50 % acima da tua precisão), pela reação (até 2× mais rápido do que tu) e pelos tiros na cabeça
+    if (Math.abs(Math.log(left)) > 0.05) {
+      const k = clamp(Math.cbrt(left), 0.92, 1.1), up = left > 1;
+      if (!s || s.accuracy === undefined || c.acc === undefined || (up ? c.acc < s.accuracy * 1.5 : c.acc > s.accuracy * 0.8)) c.aim = r3(clamp(c.aim * k, AIM[0], AIM[1]));
+      if (!s || s.reactionMs === undefined || c.rt === undefined || (up ? c.rt > s.reactionMs * 0.5 : c.rt < s.reactionMs * 1.4)) c.rx = r3(clamp(c.rx / k, RX[0], RX[1]));
+      c.hsx = r3(clamp((c.hsx || 1) * k, 0.6, 1.6));
     }
   }
   c.r++; c.at = Date.now(); return c;
 }
 const withCal = (P, cal) => { if (!cal) return P; const pc = +cal.pace || 1;
-  return { ...P, aimCal: r3(clamp(+cal.aim || 1, AIM[0], AIM[1])), reactionMs: Math.round(clamp(P.reactionMs / Math.pow(pc, 0.3), 150, 1500)), firePause: r2(clamp(P.firePause / pc, 0.3, 2)), settle: r2(clamp(pc, 0.5, 2.5)) }; };
+  return { ...P, aimCal: r3(clamp(+cal.aim || 1, AIM[0], AIM[1])), reactionMs: Math.round(clamp(P.reactionMs * (+cal.rx || 1), 120, 1500)), firePause: r2(clamp(P.firePause / pc, 0.3, 2)), settle: r2(clamp(pc, 0.5, 4)), headshot: r2(clamp(P.headshot * (+cal.hsx || 1), 0.02, 0.6)) }; };
 function clone(p) { // p = PF.players(): { key, name, outfitId, sex, stats, playstyle, botCal } (+ o clone profundo de server/botDna.js)
   const s = p.playstyle || {}, T = p.stats, career = T.totalKills / Math.max(1, T.totalDeaths), kd = s.kd !== undefined ? s.kd : career;
   const calibrated = (s.r | 0) >= CAL_ROUNDS || (s.k | 0) >= CAL_KILLS, w = calibrated ? 1 : Math.max((s.r | 0) / CAL_ROUNDS, (s.k | 0) / CAL_KILLS);
@@ -222,7 +228,7 @@ function card(b, s, cal) { // b: entrada da lista (clone); s: playstyle; cal: bo
   s = s || {}; const P = b.params, c = cal || {};
   return { name: b.displayName, arch: b.archetype, cal: b.calibrated ? 1 : 0, w: Math.round(100 * (b.calibrated ? 1 : Math.min(1, Math.max((s.r | 0) / CAL_ROUNDS, (s.k | 0) / CAL_KILLS)))), r: s.r | 0, need: [CAL_ROUNDS, CAL_KILLS], kd: b.kdRef,
     acc: s.accuracy === undefined ? null : r3(s.accuracy), hs: s.headshotRate === undefined ? null : r3(s.headshotRate), react: s.reactionMs === undefined ? null : Math.round(s.reactionMs), pkd: s.kd === undefined ? null : r2(s.kd), // o jogador real
-    bacc: c.acc === undefined ? null : c.acc, bhs: c.hs === undefined ? null : c.hs, bkd: c.kd === undefined ? null : r2(c.kd), cr: c.r | 0, aim: r2(+c.aim || 1), pace: r2(+c.pace || 1), // o bot, medido nas rondas dele
+    bacc: c.acc === undefined ? null : c.acc, bhs: c.hs === undefined ? null : c.hs, bkd: c.kd === undefined ? null : r2(c.kd), cr: c.r | 0, aim: r2(+c.aim || 1), pace: r2(+c.pace || 1), rx: r2(+c.rx || 1), brt: c.rt === undefined ? null : Math.round(c.rt), // o bot, medido nas rondas dele
     specs: SPECS.map(([n, f]) => [n, f(P)]), perks: perks(P), breact: P.reactionMs, conf: b.conf, confTxt: BD.confTxt(b.conf || 0), guns: b.guns || [], clips: b.real ? BD.info(b.id.slice(2)).clips : 0, hist: b.real ? BD.info(b.id.slice(2)).hist.length : 0 };
 }
-module.exports = { refresh, card, perks, calibrate, isCal, describe, sample, pause, hit, kill, dna, finish, merge, archetype, params, list, find, mixed, hotOf, botName, PRESETS };
+module.exports = { refresh, clone, card, perks, calibrate, isCal, describe, sample, pause, hit, kill, dna, finish, merge, archetype, params, list, find, mixed, hotOf, botName, PRESETS };
