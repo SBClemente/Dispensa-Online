@@ -16,9 +16,9 @@
 <meta name="apple-mobile-web-app-title" content="Dispensa">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-il9ySZA7VNMPefcIaZ0v7S1qHQdBpM1BN30fAbtaInE=' 'sha256-A6Q9A92NF++ZfeEqRZE3t0Wl7dM2rS330qHrk4kxlZY=' 'sha256-XGWCkMGn32a3gxBKKKHxuTkE77Fq0bmPDBE9iBDBrAA=' 'sha256-eqaJx/UqjQaDVH4sLCVNY33ysBYf+4BiQhWdGsFed9k=' 'sha256-lwqOUFf7gHdLLf2HA/9bdCyf5F/TMli+xWGeWVjQnCQ=' 'sha256-RL2LMHrYBpvplUomFNOQ01TSThOU2vctr1UAv6BzhPo=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; connect-src 'self' ws: wss: https://accounts.google.com/gsi/; media-src 'self' blob: mediastream:; object-src 'none'; frame-src https://accounts.google.com/gsi/; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-il9ySZA7VNMPefcIaZ0v7S1qHQdBpM1BN30fAbtaInE=' 'sha256-A6Q9A92NF++ZfeEqRZE3t0Wl7dM2rS330qHrk4kxlZY=' 'sha256-XGWCkMGn32a3gxBKKKHxuTkE77Fq0bmPDBE9iBDBrAA=' 'sha256-eqaJx/UqjQaDVH4sLCVNY33ysBYf+4BiQhWdGsFed9k=' 'sha256-lwqOUFf7gHdLLf2HA/9bdCyf5F/TMli+xWGeWVjQnCQ=' 'sha256-QosZUt0B++nQz6zzw3TJRP3u9Q2wSbnO9m1IbKhlezc=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; connect-src 'self' ws: wss: https://accounts.google.com/gsi/; media-src 'self' blob: mediastream:; object-src 'none'; frame-src https://accounts.google.com/gsi/; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="dr-build" content="30af20e0ca7f">
+<meta name="dr-build" content="8558f1db5161">
 <meta name="theme-color" content="#111">
 <title>Dispensa Royale — AFA 1:18</title>
 <style>
@@ -368,7 +368,7 @@ canvas.rk{display:inline-block;vertical-align:middle;flex:none}
 #pfBot{width:100%;max-width:960px;text-align:left;font-family:system-ui,sans-serif;box-sizing:border-box;background:#141a26;border:2px solid #2d4a66;border-radius:10px;padding:10px 14px;color:#cdd;font-size:13px}#pfBot[hidden]{display:none}
 #pfBot h2{margin:0 0 2px;font-size:16px;color:#9fd2ff;letter-spacing:.5px}#pfBot h3{margin:10px 0 4px;font-size:12px;color:#ffd23a;letter-spacing:.5px}#pfBot p{margin:2px 0 6px;max-width:none;font-size:13px}.pbBar span{font-size:12px}.pbNote{color:#8a94a0;font-size:12px}
 .pbAcc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px;margin:6px 0}.pbBar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:6px}.pbBar u{display:block;height:8px;background:#26303f;border-radius:4px;overflow:hidden}.pbBar u i{display:block;height:100%;background:#ffd23a}.pbBar.bot u i{background:#9fd2ff}.pbBar.conf u i{background:#8fe08a}.pbBar b{text-align:right;color:#fff}
-.pbSpecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,auto) minmax(60px,auto));gap:2px 10px;margin-top:4px}.pbSpecs b{color:#fff;text-align:right}
+.mirVal{align-self:center;font-size:12px;color:#cdd;min-width:92px;text-align:center}.pbMore{margin-top:8px}.pbMore summary{cursor:pointer;color:#9aa;font-size:12px}.pbSpecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,auto) minmax(60px,auto));gap:2px 10px;margin-top:4px}.pbSpecs b{color:#fff;text-align:right}
 .pbPerks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}.pbPerks>div{background:#1c2230;border:1px solid #2d4a66;border-radius:6px;padding:5px 8px}.pbPerks b{display:block;color:#fff}.pbPerks small{color:#9aa}
 #ovLb{justify-content:flex-start;background:rgba(8,10,20,.93);z-index:20;overflow:auto}
 #ovLb h1{font-size:clamp(22px,5vw,38px)}
@@ -784,6 +784,7 @@ span.devb{display:inline-block;margin-left:5px;padding:0 5px;border-radius:4px;b
 <div id="ovFeats" class="ov xov" hidden><h1>🔥 FEITOS DO DIA</h1><p id="ftNote"></p><div id="ftGrid" class="xgrid"></div><h2>🏛 RECORDES DE SEMPRE</h2><div id="ftRec" class="xgrid"></div><button class="xclose">FECHAR</button></div>
 <div id="ovProf" class="ov xov" hidden><div id="pfHead"><canvas id="pfThumb" width="144" height="216"></canvas><div><h1 id="pfName"></h1><div id="pfSub"></div></div></div><div id="pfGrid" class="xgrid"></div><section id="pfBot" hidden></section><button class="xclose">FECHAR</button></div>
 <div id="ovDev" class="ov xov" hidden><h1>🛠 NOVIDADES</h1><div id="devList">
+  <article><h3>O teu _Bot ao teu nível · 19/12</h3><ul><li>Os bots faziam só <b>60 % do dano</b> com a AK e a HK416: agora fazem o mesmo que tu. Era a razão principal de perderem quase sempre.</li><li>A calibração passa a correr atrás do <b>teu K/D</b>: ritmo, mira, reação e tiros na cabeça sobem até o bot ficar ao teu nível (sem se afastar muito da tua precisão e reação).</li><li>Mais humanos: quando levam dano <b>correm para um abrigo</b> e voltam a espreitar, muitas vezes agachados; ao perseguir já vão a apontar.</li><li>A <b>Versão bot</b> e o <b>Modo Espelho</b> são agora um só painel, <b>🤖 O meu bot</b>: o nível numa frase, tu vs bot, treinar e afinar.</li></ul></article>
   <article><h3>Modo Espelho e o teu bot sempre a aprender · 19/12</h3><ul><li>O teu <b>_Bot</b> aprende em <b>todos os modos</b>: o competitivo e o deathmatch pesam mais, contra bots, no RAID ou em sessões curtas pesa menos. Rondas paradas/AFK e a Arena de Treino não contam.</li><li><b>Modo Espelho</b> (no teu cartão em Jogadores, botão 🪞, ou nas opções da Arena de Treino): <b>Sessão de Coleta</b> contra bots variados, com a confiança no topo do ecrã, e <b>Duelo Espelho</b> contra a tua cópia: no fim de cada ronda vês a <b>semelhança</b> e o bot é afinado.</li><li>No teu perfil: <b>Tu vs o teu bot</b>, botões para o pôr mais preciso, reativo, agressivo ou cauteloso, <b>reverter</b> a versão anterior, <b>limpar</b> a calibração e desligar <b>Aprender também com partidas reais</b>.</li><li>Nada no Modo Espelho conta para XP, créditos, postos, K/D, recordes, caixas ou conquistas.</li></ul></article>
   <article><h3>O teu _Bot ainda mais parecido contigo · 19/12</h3><ul><li>O bot passa a usar as <b>armas que mais usas</b>, a <b>controlar o recuo</b> como tu, a <b>parar para disparar</b> (ou não) e a <b>avançar ou recuar com pouca vida</b>.</li><li>Guarda <b>trechos reais dos teus duelos</b> (como te mexes, te baixas, disparas e saltas) e repete-os quando a situação encaixa.</li><li>Joga com as <b>mesmas regras que tu</b>: a mira abre a andar e a correr, a rajada espalha, cada arma tem o seu peso e dano à distância.</li><li>No perfil e na escolha de bots vês a <b>confiança</b> da amostra, as armas e os perks. Na Arena de Treino, <b>/meubot</b> mostra as versões guardadas e <b>/meubot reverter</b> volta à anterior.</li></ul></article>
   <article><h3>Controlos no telemóvel · 19/12</h3><ul><li><b>FOGO</b>: dispara enquanto o seguras, como o analógico, e arrastar a partir dele aponta. Acabou o toque para ligar e outro para desligar.</li><li>Sem o menu <b>⋯</b>: <b>AGACHAR</b> está sempre à mão (toque agacha, segurar deita) e a <b>FACA</b> também.</li><li>Os botões do topo (<b>3.ª pessoa</b>, <b>chat</b>, pausa…) já não ficam tapados pela caixa de abates e vagas.</li><li><b>Avião</b>: o analógico da esquerda pilota (cima sobe, baixo desce, lados viram) e a <b>alavanca do motor</b> fica à direita: fica onde a deixas, no fundo trava e no topo (PC) liga a pós-combustão. No <b>helicóptero</b> a alavanca sobe e desce e volta ao meio quando a largas. Saíram os botões SOBE e DESCE.</li></ul></article>
@@ -10679,7 +10680,7 @@ const swordGeo = new Geo() // espada longa (montante): lâmina de dois gumes com
   .build();
 const WPN = {
   laser: { name: 'Laser' }, // a arma de sempre (sobreaquece, sem carregador): playerFire
-  ak47: { name: 'AK-47', dmg: 36, pve: 12, /* RAID: antes 36 contra bots e bosses, 3,6x o que era (Fase 2) */ hs: 3, bdmg: 0.6, /* 1 tiro na cabeça mata, 3 no peito */ rate: 0.1, auto: true, mag: 30, rl: 2.4, sp: 0.005, bloom: 0.0052, rec: 1.05, fall: [1.4, 4.6, 0.6], c: 6, snd: 'ak', mz: -0.147, my: 0.001,
+  ak47: { name: 'AK-47', dmg: 36, pve: 12, /* RAID: antes 36 contra bots e bosses, 3,6x o que era (Fase 2) */ hs: 3, /* 1 tiro na cabeça mata, 3 no peito */ rate: 0.1, auto: true, mag: 30, rl: 2.4, sp: 0.005, bloom: 0.0052, rec: 1.05, fall: [1.4, 4.6, 0.6], c: 6, snd: 'ak', mz: -0.147, my: 0.001,
     geo: new Geo() // 7,62×39: madeira, chapa estampada, carregador "banana" de baquelite; só miras de ferro (sem zoom)
       .box(-0.0085, -0.009, -0.06, 0.0085, 0.011, 0.0, 0x2b2c2e)      // caixa da culatra
       .box(-0.0075, 0.011, -0.058, 0.0075, 0.0145, -0.004, 0x232426)  // tampa
@@ -10704,7 +10705,7 @@ const WPN = {
       .box(0.0085, 0.002, -0.05, 0.012, 0.006, -0.044, 0x8a8d92)      // manivela de armar (à direita)
       .box(0.0086, -0.002, -0.03, 0.0095, 0.006, -0.008, 0x1d1e20)    // seletor
       .build() },
-  hk416: { name: 'HK416', dmg: 34, pve: 11, hs: 3, bdmg: 0.6, /* o par da AK-47: um pouco menos dano, mais cadência e mais certeira; 1 na cabeça, 3 no peito */ rate: 0.09, auto: true, mag: 30, rl: 2.0, sp: 0.003, bloom: 0.004, rec: 0.8, fall: [1.3, 4.2, 0.55], c: 18, /* era 17, o mesmo do GAU-8 do A-10: os outros viam/ouviam as balas da HK416 como o canhão */ snd: 'rifle', mz: -0.142, my: 0.001,
+  hk416: { name: 'HK416', dmg: 34, pve: 11, hs: 3, /* o par da AK-47: um pouco menos dano, mais cadência e mais certeira; 1 na cabeça, 3 no peito */ rate: 0.09, auto: true, mag: 30, rl: 2.0, sp: 0.003, bloom: 0.004, rec: 0.8, fall: [1.3, 4.2, 0.55], c: 18, /* era 17, o mesmo do GAU-8 do A-10: os outros viam/ouviam as balas da HK416 como o canhão */ snd: 'rifle', mz: -0.142, my: 0.001,
     geo: new Geo()
       .box(-0.009, -0.01, -0.062, 0.009, 0.011, 0.0, 0x2c2e31)        // caixa da culatra
       .box(-0.004, 0.011, -0.104, 0.004, 0.015, -0.004, 0x18191b)     // calha Picatinny
@@ -11486,8 +11487,8 @@ const killTag = nameTag('ASSASSINO', '#ff4a3a'); killTag.visible = false;
 })();
 
 // parâmetros de um bot (server/botProfiles.js), com limites; sem eles valem os do nível Médio
-const BOT_AI = { speed: [0.62, 0.4, 0.72], strafeCadence: [1.05, 0.3, 3], crouchChance: [0, 0, 0.9], proneChance: [0, 0, 0.9], aimSpread: [0.045, 0.02, 0.12], reactionMs: [500, 150, 1500], burst: [4, 1, 10], headshot: [0.1, 0, 0.3], dropShot: [0.08, 0, 0.9], peek: [0.5, 0, 1], reloadCover: [0.4, 0, 1], preferredRange: [1.4, 0.5, 4], sprintChance: [0, 0, 1], shieldUseChance: [0, 0, 1],
-  jump: [0.05, 0, 1], jumpMove: [0.03, 0, 0.5], swap: [1, 0, 10], knife: [0.1, 0, 1], finish: [0.5, 0, 1], aimTurn: [1, 0.5, 1.5], overshoot: [0.15, 0, 1], still: [0.2, 0, 1], dodge: [0.2, 0, 1], aimCal: [1, 0.3, 4], settle: [1, 0.5, 2.5], firePause: [1, 0.3, 2],
+const BOT_AI = { speed: [0.62, 0.4, 0.72], strafeCadence: [1.05, 0.3, 3], crouchChance: [0, 0, 0.9], proneChance: [0, 0, 0.9], aimSpread: [0.045, 0.02, 0.12], reactionMs: [500, 150, 1500], burst: [4, 1, 10], headshot: [0.1, 0, 0.6], dropShot: [0.08, 0, 0.9], peek: [0.5, 0, 1], reloadCover: [0.4, 0, 1], preferredRange: [1.4, 0.5, 4], sprintChance: [0, 0, 1], shieldUseChance: [0, 0, 1],
+  jump: [0.05, 0, 1], jumpMove: [0.03, 0, 0.5], swap: [1, 0, 10], knife: [0.1, 0, 1], finish: [0.5, 0, 1], aimTurn: [1, 0.5, 1.5], overshoot: [0.15, 0, 1], still: [0.2, 0, 1], dodge: [0.2, 0, 1], aimCal: [1, 0.3, 4], settle: [1, 0.5, 4], firePause: [1, 0.3, 2],
   recoilCtl: [0.5, 0, 1.2], counterStrafe: [0.4, 0, 1], lowHpPush: [0.5, 0, 1], replay: [0, 0, 0.8] }; // clone profundo (server/botDna.js): recuo, para antes de disparar, pouca vida e quantas vezes repete um trecho do jogador // aimCal: correção da calibração (o bot acertava mais ou menos do que o jogador real)
 function botAi(o) { const a = {}; for (const k in BOT_AI) { const [d, lo, hi] = BOT_AI[k], v = o && +o[k]; a[k] = Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
   a.hot = (o && Array.isArray(o.hot) ? o.hot : []).slice(0, 10).filter((h) => Array.isArray(h) && h.length === 3 && h.every(Number.isFinite) && h[2] > 0);
@@ -12527,12 +12528,12 @@ function dmbName(id) { if (id === NET.id) return NET.name; const q = NET.peers.g
 function dmbDamage(p, d, from) { // anfitrião: dano num bot (de um jogador, de outro bot ou teu)
   const a = dmbAi(p); if (p.dum) { dumHit(p, d, from); return; } if (a.dead || a.inv > 0 || !(d > 0) || FFA.over) return;
   if (isTrain() && from === NET.id) dmgNum(a.pos, a.h, d);
-  a.hp -= d; a.hitT = elapsed; a.dmgBy.set(from, elapsed); a.lookT = 0;
+  a.hp -= d; a.hitT = elapsed; a.dmgBy.set(from, elapsed); a.lookT = 0; a.hurtC = true; if (BSIM) BSIM.add(from, 'dmg', Math.min(d, a.hp + d));
   netRaw({ t: 'took', bot: p.id, by: from, d: Math.round(Math.min(d, Math.max(0, a.hp + d)) * 10) / 10 });
   const q = from === NET.id ? P : NET.peers.get(from), qp = q && (q.ai ? q.ai.pos : q.pos);
   if (qp && !(a.tgt && dmbAlive(a.tgt))) { a.last = [qp.x, qp.z]; a.seenT = elapsed - 1; } // vai ver de onde veio o tiro
   if (a.hp > 0) return;
-  a.dead = true; a.hp = 0; a.respawn = DMB_RESPAWN; a.tgt = null;
+  a.dead = true; a.hp = 0; a.respawn = DMB_RESPAWN; a.tgt = null; if (BSIM) { BSIM.add(from, 'k', 1); BSIM.add(p.id, 'd', 1); }
   const by = dmbName(from), as = [...a.dmgBy].filter(([id, t]) => id !== from && elapsed - t <= 6).map(([id]) => id);
   netSend({ t: 'ev', e: 'died', bot: p.id, by, kp: from, as });
   p.hp = 0; netEvent({ e: 'died', from: p.id, by, kp: from }); // o servidor não manda de volta ao anfitrião
@@ -12559,12 +12560,15 @@ const dmbHurt = (a, t, d) => { if (a.hurt[0] !== t.id) a.hurt = [t.id, 0]; a.hur
 function dmbReload(p, a, t) { // carregador como o dos jogadores; com inimigo à vista, quem costuma recarregar tapado procura o sítio mais perto sem linha até ao alvo
   a.rl = WPN[a.w].rl; a.burst = 0; a.cov = null; if (t && Math.random() < p.bp.swap / 10 && dmbSwap(a)) { a.rl = 0; return; } // quem troca muito de arma troca em vez de recarregar
   if (!t || Math.random() >= p.bp.reloadCover) return;
-  let bd = 9; for (let k = 0; k < 24; k++) {
-    const g = Math.random() * Math.PI * 2, r = 0.2 + Math.random() * 1.4, x = a.pos.x + Math.sin(g) * r, z = a.pos.z + Math.cos(g) * r;
+  a.cov = dmbCover(a, t, 1.4); a.path = null;
+}
+function dmbCover(a, t, R) { // o sítio mais perto (até R) sem linha de vista desde os olhos do alvo: atrás de um móvel, da cama, de uma esquina
+  let bd = 9, out = null; for (let k = 0; k < 28; k++) {
+    const g = Math.random() * Math.PI * 2, r = 0.15 + Math.random() * R, x = a.pos.x + Math.sin(g) * r, z = a.pos.z + Math.cos(g) * r;
     if (r >= bd || x < 0.1 || z < 0.1 || x > W - 0.1 || z > D - 0.1 || !NAV.ok[navCell(x, z)]) continue;
-    if (!lineClear(t.pos.x, t.pos.y + t.h * 0.85, t.pos.z, x, a.pos.y + CFG.ph * 0.6, z)) { bd = r; a.cov = [x, z]; }
+    if (!lineClear(t.pos.x, t.pos.y + t.h * 0.85, t.pos.z, x, a.pos.y + CFG.ph * 0.6, z)) { bd = r; out = [x, z]; }
   }
-  a.path = null;
+  return out;
 }
 function dmbHot(B) { // uma das zonas favoritas do jogador neste mapa (quanto mais lá esteve, mais provável); null se não houver
   let s = 0; for (const h of B.hot) s += h[2]; s *= Math.random();
@@ -12583,8 +12587,10 @@ function dmbCone(p, a, Wp) {
 }
 function dmbShot(p, a, t, Wp) { // um tiro de um bot: falha mais ao longe; o aimSpread do perfil (0,045 = médio) e a postura mudam a pontaria
   const d = Math.hypot(t.pos.x - a.pos.x, t.pos.y - a.pos.y, t.pos.z - a.pos.z);
-  const acc = clamp(0.62 - d * 0.1 - (elapsed - a.hitT < 0.6 ? 0.1 : 0), 0.12, 0.6) * Math.min(1.45, 0.045 / p.bp.aimSpread) * (1 - 0.65 * a.aim) * dmbCone(p, a, Wp) * (a.bn++, 1) * (t.q && t.q.ai && t.q.ai.dgT > 0 ? 0.6 : 1) * p.bp.aimCal, hit = Math.random() < Math.min(0.92, acc);
+  let acc = clamp(0.62 - d * 0.1 - (elapsed - a.hitT < 0.6 ? 0.1 : 0), 0.12, 0.6) * Math.min(1.45, 0.045 / p.bp.aimSpread) * (1 - 0.65 * a.aim) * dmbCone(p, a, Wp) * (a.bn++, 1) * (t.q && t.q.ai && t.q.ai.dgT > 0 ? 0.6 : 1) * p.bp.aimCal, hit = Math.random() < Math.min(0.92, acc);
+  if (BSIM && BSIM.refs[p.id] !== undefined) hit = Math.random() < BSIM.refs[p.id]; // referência: a precisão de uma pessoa
   const head = hit && Math.random() < p.bp.headshot, hy = head ? t.h * 0.92 : t.h * (0.3 + Math.random() * 0.55);
+  if (BSIM && !t.inv) { BSIM.add(p.id, 'sf', 1); if (hit) BSIM.add(p.id, 'sh', 1); if (head) BSIM.add(p.id, 'hh', 1); }
   if (!t.inv) a.nsf = (a.nsf | 0) + 1; if (hit && !t.inv) { a.nsh = (a.nsh | 0) + 1; if (head) a.nhh = (a.nhh | 0) + 1; } // precisão do bot: vai no próximo estado (calibração no servidor)
   const from = _o2.set(a.pos.x + Math.sin(a.yaw) * 0.03, a.pos.y + a.h * 0.72, a.pos.z + Math.cos(a.yaw) * 0.03), to = _h2.set(t.pos.x, t.pos.y + hy, t.pos.z);
   if (!hit) { // falhou: passa ao lado e vai bater onde calhar
@@ -12596,7 +12602,7 @@ function dmbShot(p, a, t, Wp) { // um tiro de um bot: falha mais ao longe; o aim
   netEv({ e: 'fire', a: [r3(from.x), r3(from.y), r3(from.z)], b: [r3(to.x), r3(to.y), r3(to.z)], c: Wp.c });
   armPeerFire(Wp.c); // aqui também se vê e ouve (usa _o2/_h2)
   if (!hit || t.inv) return;
-  const dmg = Math.min(100, Math.round(Wp.dmg * (Wp.bdmg || 1) * fallOf(d, Wp.fall) * (head ? Wp.hs || 2 : 1) * 10) / 10); dmbHurt(a, t, dmg); // bots: AK/HK416 a 60%
+  const dmg = Math.min(100, Math.round(Wp.dmg * fallOf(d, Wp.fall) * (head ? Wp.hs || 2 : 1) * 10) / 10); dmbHurt(a, t, dmg); // o mesmo dano das pessoas (antes a AK e a HK416 dos bots faziam só 60%: o bot perdia os duelos com a mesma pontaria)
   if (t.me) pvpIn({ from: p.id, d: dmg, head: head ? 1 : 0 });
   else if (t.q.bot) dmbDamage(t.q, dmg, p.id);
   else netSend({ t: 'pvp', bot: p.id, to: t.id, d: dmg, head: head ? 1 : 0, y: r3(hy) });
@@ -12620,7 +12626,7 @@ function dmbThink(p, a, dt, live) {
     }
     if (best && (!a.tgt || a.tgt.id !== best.id)) { // alvo novo: tempo de reação e mira por afinar; o mesmo que se tapou por instantes: quase nada
       const again = a.lastId === best.id && elapsed - a.seenT < 1.2; a.react = B.reactionMs / 1000 * (0.7 + Math.random() * 0.6) * (again ? 0.3 : 1);
-      if (!again) { a.clip = B.clips.length && Math.random() < B.replay ? { c: B.clips[Math.floor(Math.random() * B.clips.length)], t: 0 } : null; a.aim = 1; a.first = true; a.cut = 0; const g = angTo(a.yaw, Math.atan2(best.pos.x - a.pos.x, best.pos.z - a.pos.z)); a.os = Math.abs(g) > 0.15 && Math.random() < B.overshoot ? Math.sign(g) * (0.08 + Math.random() * 0.12) : 0; } a.lastId = best.id;
+      if (!again) { a.t0 = elapsed; a.clip = B.clips.length && Math.random() < B.replay ? { c: B.clips[Math.floor(Math.random() * B.clips.length)], t: 0 } : null; a.aim = 1; a.first = true; a.cut = 0; const g = angTo(a.yaw, Math.atan2(best.pos.x - a.pos.x, best.pos.z - a.pos.z)); a.os = Math.abs(g) > 0.15 && Math.random() < B.overshoot ? Math.sign(g) * (0.08 + Math.random() * 0.12) : 0; } a.lastId = best.id;
     }
     a.tgt = best; if (best) { a.seenT = elapsed; a.last = [best.pos.x, best.pos.z]; }
   }
@@ -12646,18 +12652,23 @@ function dmbThink(p, a, dt, live) {
     const fw = a.st === 2 ? 0 : cf ? cf[1] : low && d > 0.3 ? low : d > R * 1.45 && !hold ? 1 : d < R * (0.36 + 0.6 * Math.max(0, 0.5 - B.peek)) ? -1 : B.peek > 0.65 && d > R * 0.6 ? 1 : 0, fk = a.cut ? (d > 0.11 ? 1 : 0) : fw, sk = a.cut ? 0 : a.strafe, mx = dx / d * fk + dz / d * sk, mz = dz / d * fk - dx / d * sk;
     if (mx || mz) { gx = a.pos.x + mx * 0.15; gz = a.pos.z + mz * 0.15; if (!navLine(a.pos.x, a.pos.z, gx, gz)) { a.strafe = -a.strafe; gx = a.pos.x; gz = a.pos.z; } }
     sp = B.speed * (a.dgT > 0 ? 1 : 0.6); if (a.csT > 0) { a.csT -= dt; gx = a.pos.x; gz = a.pos.z; } // counter-strafe: para para disparar
+    if (a.hurtC) { a.hurtC = false; // levou um tiro: como uma pessoa, sai da linha para um abrigo perto (a correr) e volta a espreitar daí a pouco, muitas vezes agachado
+      if (!a.cov && a.hp < 75 && a.rl <= 0 && !a.cut && Math.random() < 0.85 - 0.45 * B.peek * (a.hp > 40 ? 1 : B.lowHpPush)) { const c = dmbCover(a, t, 1.1); if (c) { a.cov = c; a.covT = 0.7 + Math.random() * 1.1; a.covRun = true; a.path = null; if (a.st) dmbStance(a, 0); } } }
+    if (a.cov && a.rl <= 0 && (a.covT -= dt) <= 0) { a.cov = null; a.covRun = false; a.clip = null; dmbStance(a, Math.random() < 0.35 + B.crouchChance ? 1 : 0); a.strafeT = 0.6 + Math.random() * 0.5; a.react = Math.min(a.react, 0.15); } // volta a espreitar (já sabe onde o inimigo está)
+    if (a.cov && Math.hypot(a.cov[0] - a.pos.x, a.cov[1] - a.pos.z) < 0.08) a.covRun = false; // chegou ao abrigo
     const Wp = WPN[a.w];
     if (a.cov && !a.cut) goal = a.cov;
     if (a.cut) { sp = B.speed; if (live && a.react <= 0 && a.knT <= 0 && d < 0.16 && Math.abs(angTo(a.yaw, face)) < 0.5) dmbStab(p, a, t); }
     else if (live && a.react <= 0 && a.rl <= 0 && !t.inv && Math.abs(angTo(a.yaw, face)) < 0.3 && !(cf && !cf[3] && !a.burst)) { // no trecho, só começa rajadas onde o jogador disparou
       if (a.burst > 0) { if ((a.shotT -= dt) <= 0) {
-        if (a.first) { a.first = false; if (!a.st && Math.random() < B.dropShot) { dmbStance(a, Math.random() * (B.proneChance + B.crouchChance + 0.01) < B.proneChance ? 2 : 1); a.strafeT = Math.max(a.strafeT, 0.9); } } // baixa-se logo ao disparar
+        if (a.first) { a.first = false; if (a.t0 >= 0 && elapsed - a.t0 < 3) { a.nrt = (a.nrt || 0) + elapsed - a.t0; a.nrn = (a.nrn | 0) + 1; if (BSIM) { BSIM.add(p.id, 'rt', elapsed - a.t0); BSIM.add(p.id, 'rn', 1); } } a.t0 = -1; // tempo até ao 1.º tiro: medido como no jogador (DNA d[0])
+          if (!a.st && Math.random() < B.dropShot) { dmbStance(a, Math.random() * (B.proneChance + B.crouchChance + 0.01) < B.proneChance ? 2 : 1); a.strafeT = Math.max(a.strafeT, 0.9); } } // baixa-se logo ao disparar
         a.shotT = Wp.burst ? Wp.bi : Wp.rate; a.burst--; a.mag--; dmbShot(p, a, t, Wp); if (a.mag <= 0) dmbReload(p, a, t);
       } }
       else if ((a.cd -= dt) <= 0) { a.burst = Wp.burst ? 3 : Math.max(1, Math.round(B.burst) - 1 + Math.floor(Math.random() * 3)); a.bn = 0; a.shotT = 0; a.cd = (0.55 + Math.random() * 0.6) * B.firePause; if (Math.random() < B.counterStrafe && a.dgT <= 0) a.csT = 0.12 + a.burst * (Wp.burst ? Wp.bi : Wp.rate); }
     }
   } else if (live) { if (a.st && elapsed - a.seenT > 0.8) dmbStance(a, 0); // sem alvo à vista: levanta-se e vai onde o viu ou ouviu por último; senão, à procura do inimigo mais perto
-    if (a.last && elapsed - a.seenT < 2 + 4 * B.finish) goal = a.last;
+    if (a.last && elapsed - a.seenT < 2 + 4 * B.finish) { goal = a.last; const lx = a.last[0] - a.pos.x, lz = a.last[1] - a.pos.z; if (Math.hypot(lx, lz) > 0.3) { face = Math.atan2(lx, lz); a.run = false; } } // vai onde o viu, já a apontar para lá (pre-aim)
     else {
       if (!a.goal || (a.goalT -= dt) <= 0 || Math.hypot(a.goal[0] - a.pos.x, a.goal[1] - a.pos.z) < 0.15) {
         const hot = Math.random() < 0.45 ? dmbHot(B) : null; // de vez em quando passa pelos sítios preferidos do jogador
@@ -12674,6 +12685,8 @@ function dmbThink(p, a, dt, live) {
     const k = navSteer(a); if (k != null) { gx = navX(k); gz = navZ(k); } else { gx = goal[0]; gz = goal[1]; }
     if (Math.hypot(goal[0] - a.pos.x, goal[1] - a.pos.z) < 0.1 && goal === a.last) a.last = null; // chegou e não está ninguém
   }
+  if (a.covRun && goal === a.cov) a.run = !a.st && a.sta > 0.15; // corre para o abrigo
+  else if (face != null && !a.tgt) a.run = false; // a apontar para onde o viu: anda, não corre
   if (a.detour > 0) { a.detour -= dt; gx = a.dx; gz = a.dz; }
   if (a.run && a.sta > 0) { sp *= 1.5; a.sta -= dt * 0.25; } else { a.run = false; a.sta = Math.min(1, a.sta + dt * 0.3); } // correr gasta a mesma stamina dos jogadores
   sp *= STANCE[STANCES[a.st]].spd * (a.cut > 0 ? 1 : ARM_SPD[slotOf(a.w)]); if (sp > 0) sp = Math.max(SPD_MIN, sp); // o peso da arma conta como para os jogadores
@@ -12703,8 +12716,17 @@ function dmbBot(p, a, dt, live) {
   const pyaw = wrapAng(a.yaw + Math.PI); // o bot conta o ângulo para onde anda (+sen); os jogadores para onde olham (-sen): sem isto via-se o bot a disparar de costas
   p.npos.copy(a.pos); p.pos.copy(a.pos); p.nyaw = p.yaw = pyaw; p.hp = Math.max(0, a.hp); p.inv = a.inv > 0; p.wp = a.w; p.stance = STANCES[a.st]; p.h = a.h; p.seen = true; p.fly = null; p.sd = p.aw = false; p.kn = !a.dead && a.cut > 0; // sem escudo nem AWP
   const st = a.dead ? 'dead' : 'play'; if (st !== p.st) { if (st === 'dead') p.fall = 0; p.st = st; renderLobby(); }
-  if ((a.stT -= dt) <= 0) { a.stT = 0.1; if (!a.dead) histPush(p.hist || (p.hist = []), { t: elapsed, x: a.pos.x, y: a.pos.y, z: a.pos.z, yaw: pyaw, pit: 0 }); netSend({ t: 'st', bot: p.id, x: r3(a.pos.x), y: r3(a.pos.y), z: r3(a.pos.z), yaw: r3(pyaw), hp: Math.ceil(p.hp), s: a.dead ? 2 : 1, wp: WLIST.indexOf(a.w), ...(a.st ? { cr: a.st } : {}), ...(p.kn ? { kn: 1 } : {}), ...(a.inv > 0 ? { iv: 1 } : {}), ...(a.nsf ? { sf: a.nsf, sh: a.nsh | 0, hh: a.nhh | 0 } : {}) }); a.nsf = a.nsh = a.nhh = 0; }
+  if ((a.stT -= dt) <= 0) { a.stT = 0.1; if (!a.dead) histPush(p.hist || (p.hist = []), { t: elapsed, x: a.pos.x, y: a.pos.y, z: a.pos.z, yaw: pyaw, pit: 0 }); netSend({ t: 'st', bot: p.id, x: r3(a.pos.x), y: r3(a.pos.y), z: r3(a.pos.z), yaw: r3(pyaw), hp: Math.ceil(p.hp), s: a.dead ? 2 : 1, wp: WLIST.indexOf(a.w), ...(a.st ? { cr: a.st } : {}), ...(p.kn ? { kn: 1 } : {}), ...(a.inv > 0 ? { iv: 1 } : {}), ...(a.nsf ? { sf: a.nsf, sh: a.nsh | 0, hh: a.nhh | 0 } : {}), ...(a.nrn ? { rt: Math.round(a.nrt * 1000), rn: a.nrn } : {}) }); a.nsf = a.nsh = a.nhh = a.nrn = 0; a.nrt = 0; }
 }
+// ?botsim na morada: medir os bots sem desenhar (tools/botsim.js). BSIM.run(s) avança s segundos de jogo dos bots desta sala; BSIM.ref(id, acc) põe um bot a fazer de
+// «jogador de referência» (acerta com essa precisão e o dano normal da arma, como uma pessoa). Fora disto não existe (null).
+const BSIM = /[?&]botsim\b/.test(location.search) ? { s: {}, refs: {},
+  add(id, k, v) { const o = this.s[id] || (this.s[id] = { k: 0, d: 0, dmg: 0, sf: 0, sh: 0, hh: 0, rt: 0, rn: 0 }); o[k] += v; },
+  set(id, ai) { const p = NET.peers.get(id); if (p) p.bp = botAi(ai); }, // a ferramenta muda os parâmetros a meio (calibração simulada)
+  ref(id, acc) { this.refs[id] = acc; }, reset() { this.s = {}; },
+  run(sec, dt = 1 / 60) { const n = Math.round(sec / dt); for (let i = 0; i < n; i++) { elapsed += dt; dmbTick(dt); } return this.s; },
+  bots() { return [...NET.peers.values()].filter((p) => p.bot && !p.dum).map((p) => ({ id: p.id, name: p.name, tm: p.tm, bp: p.bp })); } } : null;
+if (BSIM) window.BSIM = BSIM;
 function dmbTick(dt) { // anfitrião, a cada frame do deathmatch
   if (!botsOn() || !isAuth()) return;
   navBuild();
@@ -13821,7 +13843,7 @@ function renderUsers() {
     if (bs) { const b = el('span', 'ubot', '🤖 ' + bs); b.title = 'Versão bot: ' + n + '_Bot (abre o perfil)'; sm.append(' · ', b); } // a versão bot de cada um: detalhes no perfil
     t.append(devBadge(n), devIcon(dv), sm); d.append(el('i'), t);
     t.className = 'nm'; t.title = 'Ver perfil de ' + n; t.addEventListener('click', () => netRaw({ t: 'prof', name: n })); // perfil completo
-    if (me) { const b = el('button', 'mirBtn', '🪞 Espelho'); b.setAttribute('aria-label', 'Modo Espelho: o teu bot'); b.addEventListener('click', () => { MIR.open = true; netRaw({ t: 'prof', name: n }); }); d.appendChild(b); } // o teu cartão: Modo Espelho
+    if (me) { const b = el('button', 'mirBtn', '🤖 O meu bot'); b.setAttribute('aria-label', 'O teu bot: nível, treino e afinação'); b.addEventListener('click', () => { MIR.open = true; netRaw({ t: 'prof', name: n }); }); d.appendChild(b); } // o teu cartão: o teu bot
     if (!me) { const b = el('button', '', 'Convidar'); b.setAttribute('aria-label', 'Convidar ' + n); b.addEventListener('click', () => netRaw({ t: 'invite', name: n })); d.appendChild(b); }
     L.appendChild(d);
   }
@@ -13884,20 +13906,27 @@ function renderProf(m) {
   c('ARSENAL', nf(m.items) + ' itens' + (bs ? ' · melhor: ' + cleanTxt(bs[0], 40) + ' (' + (SKINS.RARITY[bs[1] | 0] || SKINS.RARITY[0]).name + ')' : ''));
   profBot(m.bot); $('ovProf').hidden = false;
 }
-function profBot(b) { // a versão bot do jogador (card em server/botProfiles.js): precisão do jogador e do bot, specs e perks. Só texto
+function profBot(b) { // o <Nome>_Bot do jogador num só painel (card em server/botProfiles.js): nível, tu contra o bot, estilo e, no teu perfil, treinar e afinar. Só texto
   const B = $('pfBot'); B.textContent = ''; B.hidden = !b || typeof b !== 'object'; if (B.hidden) return;
-  const S = (x, n) => cleanTxt(x, n || 40), pc = (v) => (Number.isFinite(+v) && v !== null ? Math.round(100 * v) + '%' : '—'), x2 = (v) => (+v || 1).toFixed(2).replace('.', ',') + '×';
-  const need = Array.isArray(b.need) ? b.need : [3, 15];
-  B.append(el('h2', '', '🤖 VERSÃO BOT · ' + S(b.name)), el('p', '', (b.cal ? S(b.arch, 20) + ' · ' : '') + 'K/D de referência ' + (+b.kd || 0).toFixed(2).replace('.', ',') + ' · ' + (b.cal ? 'joga com os hábitos todos do jogador' : 'em calibração: ' + (b.w | 0) + '% do jogador (precisa de ' + (need[0] | 0) + ' rondas ou ' + (need[1] | 0) + ' abates)')));
-  const A = el('div', 'pbAcc'), bar = (lab, v, cls) => { const r = el('div', 'pbBar' + (cls ? ' ' + cls : '')), f = el('i'); f.style.width = Math.max(0, Math.min(100, Math.round(100 * (+v || 0)))) + '%'; r.append(el('span', '', lab), el('u', ''), el('b', '', pc(v))); r.children[1].appendChild(f); A.appendChild(r); };
-  bar('Precisão do jogador', b.acc); bar('Precisão do bot', b.bacc, 'bot'); bar('Cabeça (jogador)', b.hs); bar('Cabeça (bot)', b.bhs, 'bot'); bar('Confiança · ' + S(b.confTxt, 8), b.conf, 'conf'); B.append(A);
-  const G0 = (Array.isArray(b.guns) ? b.guns : []).filter((g) => Array.isArray(g) && WPN[g[0]]).slice(0, 4);
-  B.append(el('p', 'pbNote', (G0.length ? 'Armas: ' + G0.map((g) => WPN[g[0]].name + ' ' + (g[1] | 0) + '%').join(' · ') : 'Armas: ainda não se sabe quais prefere.') + ' · ' + (b.clips | 0) + ((b.clips | 0) === 1 ? ' trecho' : ' trechos') + ' de duelos reais' + ((b.hist | 0) ? ' · ' + (b.hist | 0) + ((b.hist | 0) === 1 ? ' versão guardada' : ' versões guardadas') : '')));
-  B.append(el('p', 'pbNote', (b.cr | 0) ? 'Calibração: ' + (b.cr | 0) + (b.cr === 1 ? ' ronda' : ' rondas') + ' do bot medidas · K/D do bot ' + (+b.bkd || 0).toFixed(2).replace('.', ',') + ' · mira ' + x2(b.aim) + ' · ritmo ' + x2(b.pace) : 'Calibração: o bot ainda não jogou rondas medidas. Mal jogue no Deathmatch ou no Free for all, acerta a mira e o ritmo para ficar ao nível do jogador.'));
-  const G = el('div', 'pbSpecs'); for (const r of Array.isArray(b.specs) ? b.specs.slice(0, 12) : []) if (Array.isArray(r)) G.append(el('span', '', S(r[0], 24)), el('b', '', S(r[1], 16))); B.append(G);
-  const P = el('div', 'pbPerks'), L = Array.isArray(b.perks) ? b.perks.filter(Array.isArray).slice(0, 8) : [];
+  const S = (x, n) => cleanTxt(x, n || 40), ok = (v) => v !== null && v !== undefined && Number.isFinite(+v), pc = (v) => (ok(v) ? Math.round(100 * v) + '%' : '—'), kd = (v) => (ok(v) ? (+v).toFixed(2).replace('.', ',') : '—'), ms = (v) => (ok(v) && +v > 0 ? Math.round(v) + ' ms' : '—');
+  const need = Array.isArray(b.need) ? b.need : [3, 15], who = b.mine ? 'tu' : 'o jogador', Who = b.mine ? 'Tu' : 'Jogador';
+  let lv; // uma frase: a que nível está o bot agora
+  if (!b.cal) lv = 'A aprender: ' + (b.w | 0) + '% (fica completo com ' + (need[0] | 0) + ' rondas ou ' + (need[1] | 0) + ' abates de ' + who + ').';
+  else if (!(b.cr | 0) || !ok(b.bkd) || !ok(b.pkd)) lv = 'Ainda não jogou rondas medidas. A cada ronda que joga, ajusta-se sozinho para ficar com o K/D de ' + who + '.';
+  else { const q = (+b.bkd + 0.15) / (+b.pkd + 0.15); lv = (q > 0.85 && q < 1.18 ? (b.mine ? '✅ Ao teu nível' : '✅ Ao nível do jogador') : q <= 0.85 ? '⬆ Ainda mais fraco do que ' + who + ': fica mais forte a cada ronda' : '⬇ Mais forte do que ' + who + ': acalma a cada ronda') + ' (' + (b.cr | 0) + (b.cr === 1 ? ' ronda medida' : ' rondas medidas') + ').'; }
+  B.append(el('h2', '', '🤖 ' + S(b.name)), el('p', '', lv));
+  const T = el('table', 'mirVs'), row = (a, x, y) => { const r = el('tr'); r.append(el('td', '', a), el('td', '', x), el('td', '', y)); T.append(r); };
+  row('', Who, 'Bot'); row('K/D', kd(b.pkd), kd(b.bkd)); row('Precisão', pc(b.acc), pc(b.bacc)); row('Tiros na cabeça', pc(b.hs), pc(b.bhs)); row('Reação (até ao 1.º tiro)', ms(b.react), ms(b.brt)); if (b.mine && ok(b.sim)) row('Semelhança no último duelo', '', (b.sim | 0) + '%');
+  B.append(T);
+  const G0 = (Array.isArray(b.guns) ? b.guns : []).filter((g) => Array.isArray(g) && WPN[g[0]]).slice(0, 3);
+  B.append(el('p', 'pbNote', 'Estilo: ' + S(b.arch, 20) + (G0.length ? ' · ' + G0.map((g) => WPN[g[0]].name + ' ' + (g[1] | 0) + '%').join(', ') : '') + ' · cópia ' + S(b.confTxt, 8).toLowerCase() + ' (' + pc(b.conf) + ', ' + (b.clips | 0) + ((b.clips | 0) === 1 ? ' trecho' : ' trechos') + ' de duelos reais)'));
+  const P = el('div', 'pbPerks'), L = Array.isArray(b.perks) ? b.perks.filter(Array.isArray).slice(0, 6) : [];
   for (const p of L) { const d = el('div', ''); d.append(el('b', '', S(p[0], 4) + ' ' + S(p[1], 20)), el('small', '', S(p[2], 60))); P.appendChild(d); }
-  B.append(el('h3', '', 'PERKS'), L.length ? P : el('p', 'pbNote', 'Sem perks: joga perto do normal em tudo.'));
+  if (L.length) B.append(P);
+  const X = el('details', 'pbMore'), G = el('div', 'pbSpecs'); X.append(el('summary', '', 'Detalhes técnicos'));
+  for (const r of Array.isArray(b.specs) ? b.specs.slice(0, 12) : []) if (Array.isArray(r)) G.append(el('span', '', S(r[0], 24)), el('b', '', S(r[1], 16)));
+  X.append(G, el('p', 'pbNote', 'Ajuste automático: mira ' + (+b.aim || 1).toFixed(2).replace('.', ',') + '× · ritmo ' + (+b.pace || 1).toFixed(2).replace('.', ',') + '× · reação ' + (+b.rx || 1).toFixed(2).replace('.', ',') + '×' + ((b.hist | 0) ? ' · ' + (b.hist | 0) + ((b.hist | 0) === 1 ? ' versão guardada' : ' versões guardadas') : '')));
+  B.append(X);
   if (b.mine) mirPanel(B, b);
 }
 // ================= MODO ESPELHO (o teu próprio _Bot: calibrar, testar e afinar; ver mirrorStart e myBot em server/server.js) =================
@@ -13906,22 +13935,18 @@ function mirGo(kind) { // abre uma Arena de Treino só tua em Sessão de Coleta 
   if (!ACC.me) return toast('O Modo Espelho precisa de conta.', 'bad');
   $('ovProf').hidden = true; netRaw({ t: 'create', mode: 'training', map: mapFor('training'), mirror: kind, name: kind === 'duel' ? 'Duelo Espelho' : 'Sessão de Coleta' });
 }
-function mirPanel(B, b) { // Tu vs <Nome>_Bot, sessões e afinação (só no teu perfil)
-  const S = (x, n) => cleanTxt(x, n || 40), pc = (v) => (v === null || v === undefined || !Number.isFinite(+v) ? '—' : Math.round(100 * v) + '%'), kd = (v) => (v === null || v === undefined ? '—' : (+v).toFixed(2).replace('.', ','));
-  const W = el('div', 'mirBox'); W.append(el('h2', '', '🪞 MODO ESPELHO'), el('p', 'pbNote', 'Só tu calibras o teu bot. Nada aqui conta para XP, créditos, postos, K/D, recordes, caixas ou conquistas.'));
-  const T = el('table', 'mirVs'), row = (a, x, y) => { const r = el('tr'); r.append(el('td', '', a), el('td', '', x), el('td', '', y)); T.append(r); };
-  row('', 'Tu', S(b.name, 24)); row('Precisão', pc(b.acc), pc(b.bacc)); row('Tiros na cabeça', pc(b.hs), pc(b.bhs)); row('K/D', kd(b.pkd), kd(b.bkd)); row('Reação', b.react ? (b.react | 0) + ' ms' : '—', (b.breact | 0) + ' ms');
-  row('Arquétipo', S(b.arch, 20), S(b.arch, 20)); row('Confiança', '', pc(b.conf) + ' (' + S(b.confTxt, 8).toLowerCase() + ')'); if (b.sim !== null && b.sim !== undefined) row('Semelhança (último duelo)', '', (b.sim | 0) + '%');
-  W.append(T);
-  const btn = (txt, cls, f, lab) => { const x = el('button', cls || '', txt); x.type = 'button'; if (lab) x.title = lab; x.addEventListener('click', f); return x; };
-  const go = el('div', 'mirRow'); go.append(btn('🎯 Sessão de Coleta', 'pri', () => mirGo('collect'), 'Treino contra bots variados para o teu bot aprender mais depressa'), btn('🪞 Duelo Espelho', 'pri', () => mirGo('duel'), 'Tu contra a tua cópia, rondas de 5 abates'));
-  W.append(go, el('h3', '', 'AFINAR O TEU BOT'));
+function mirPanel(B, b) { // só no teu perfil: treinar (Modo Espelho) e afinar o teu bot
+  const W = el('div', 'mirBox'), btn = (txt, cls, f, lab) => { const x = el('button', cls || '', txt); x.type = 'button'; if (lab) x.title = lab; x.addEventListener('click', f); return x; };
+  W.append(el('h3', '', 'TREINAR O TEU BOT'), el('p', 'pbNote', 'Ele aprende sozinho em todas as partidas. Estes treinos são só teus e não contam para XP, créditos, K/D nem recordes.'));
+  const go = el('div', 'mirRow'); go.append(btn('🎯 Aprender mais depressa', 'pri', () => mirGo('collect'), 'Sessão de Coleta: jogas contra bots variados e o teu bot copia-te'), btn('🪞 Duelo contra ele', 'pri', () => mirGo('duel'), 'Duelo Espelho: tu contra o teu bot, rondas de 5 abates'));
+  W.append(go, el('h3', '', 'AFINAR À MÃO'));
   const t = b.tune || {}, sg = (v) => (v > 0 ? '+' + v : String(v | 0)), tune = (k, d) => () => netRaw({ t: 'myBot', do: 'tune', k, d });
-  const tn = el('div', 'mirRow'); tn.append(btn('Mais preciso (' + sg(t.aim) + ')', '', tune('aim', 1)), btn('Menos preciso', '', tune('aim', -1)), btn('Mais reativo (' + sg(t.react) + ')', '', tune('react', 1)), btn('Mais lento', '', tune('react', -1)),
-    btn('Mais agressivo (' + sg(t.aggr) + ')', '', tune('aggr', 1)), btn('Mais cauteloso', '', tune('aggr', -1)), btn('Repor afinação', '', tune('reset', 0)));
-  const ct = el('div', 'mirRow'); ct.append(btn('↩ Reverter versão anterior', '', () => netRaw({ t: 'myBot', do: 'revert' })), btn('🗑 Limpar calibração', 'bad', () => { if (confirmBtn(ct.children[1])) netRaw({ t: 'myBot', do: 'clear' }); }));
-  const lb = el('label', 'mirLearn'), ck = el('input'); ck.type = 'checkbox'; ck.checked = !!b.learn; ck.addEventListener('change', () => netRaw({ t: 'myBot', do: 'learn', on: ck.checked ? 1 : 0 })); lb.append(ck, ' Aprender também com partidas reais');
-  W.append(tn, ct, lb); B.append(W); if (MIR.open) { MIR.open = false; requestAnimationFrame(() => W.scrollIntoView({ block: 'start' })); }
+  const tn = el('div', 'mirRow');
+  for (const [k, n] of [['aim', 'Pontaria'], ['react', 'Reação'], ['aggr', 'Agressividade']]) tn.append(btn('−', '', tune(k, -1), 'Menos ' + n.toLowerCase()), el('span', 'mirVal', n + ' ' + sg(t[k])), btn('+', '', tune(k, 1), 'Mais ' + n.toLowerCase()));
+  tn.append(btn('Repor', '', tune('reset', 0)));
+  const ct = el('div', 'mirRow'); ct.append(btn('↩ Voltar à versão anterior', '', () => netRaw({ t: 'myBot', do: 'revert' })), btn('🗑 Começar do zero', 'bad', () => { if (confirmBtn(ct.children[1])) netRaw({ t: 'myBot', do: 'clear' }); }));
+  const lb = el('label', 'mirLearn'), ck = el('input'); ck.type = 'checkbox'; ck.checked = !!b.learn; ck.addEventListener('change', () => netRaw({ t: 'myBot', do: 'learn', on: ck.checked ? 1 : 0 })); lb.append(ck, ' Aprender com as partidas normais (desligado: só com os treinos acima)');
+  W.append(tn, lb, ct); B.append(W); if (MIR.open) { MIR.open = false; requestAnimationFrame(() => B.scrollIntoView({ block: 'start' })); }
 }
 function confirmBtn(x) { if (x.dataset.ok) return true; x.dataset.ok = 1; const t0 = x.textContent; x.textContent = 'Carrega outra vez para limpar'; setTimeout(() => { delete x.dataset.ok; x.textContent = t0; }, 3000); return false; } // sem caixas de diálogo
 function mirHud(m) { // indicador discreto em cima: confiança da amostra e o que falta para a próxima ronda contar

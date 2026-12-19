@@ -301,7 +301,7 @@ function pickHost(r) { // anfitrião = quem já é (com a janela visível) ou o 
 }
 // ---- deathmatch (FFA): 5 min, estatísticas por jogador ----
 const FFA_MS = (+process.env.FFA_SECS || 300) * 1000; // FFA_SECS só para testes
-function zeroStats(c) { c.fk = c.fd = c.fa = c.fdmg = c.sf = c.sh = c.hh = c.gl = 0; c.cal0 = null; c.played = false; c.rd = null; c.mxp = c.actS = c.idlS = 0; c.ks = 0; c.ksAv = {}; } // ks: abates seguidos (killstreaks)
+function zeroStats(c) { c.fk = c.fd = c.fa = c.fdmg = c.sf = c.sh = c.hh = c.gl = c.rt = c.rn = 0; c.cal0 = null; c.played = false; c.rd = null; c.mxp = c.actS = c.idlS = 0; c.ks = 0; c.ksAv = {}; } // ks: abates seguidos (killstreaks)
 // ---- contas: login, uniforme e carreira ----
 const XP_W = { totalKills: 10, totalAssists: 5, roundsPlayed: 20, wins: 50 }; // igual a XP em src/game.html
 const career = (c, d) => { if (c && c.acct && !isTrain(c.room)) { for (const k in XP_W) c.mxp = (c.mxp || 0) + XP_W[k] * (d[k] || 0); PF.add(c.acct, d); DY.add(c.acct, PF.nameOf(c.acct), d, c.dev); if (d.totalKills) INV.kill(c.acct); } }; // cada abate também dá créditos; DY = feitos do dia
@@ -334,8 +334,8 @@ function activity(c, m) { // a cada 'st' de quem está vivo: mexeu-se ou olhou p
 function botsDone(r) { // fim de ronda: cada <Nome>_Bot que jogou compara-se com o jogador real (BP.calibrate). Só conta o que mudou desde a última vez
   if (!r.bots || !pvp(r) || r.mode === 'air') return;
   for (const b of r.bots.values()) {
-    const z = b.cal0 || {}, f = { sf: b.sf - (z.sf | 0), sh: b.sh - (z.sh | 0), hh: (b.hh | 0) - (z.hh | 0), k: b.fk - (z.k | 0), d: b.fd - (z.d | 0) };
-    b.cal0 = { sf: b.sf, sh: b.sh, hh: b.hh | 0, k: b.fk, d: b.fd };
+    const z = b.cal0 || {}, f = { sf: b.sf - (z.sf | 0), sh: b.sh - (z.sh | 0), hh: (b.hh | 0) - (z.hh | 0), k: b.fk - (z.k | 0), d: b.fd - (z.d | 0), rt: (b.rt || 0) - (z.rt || 0), rn: (b.rn | 0) - (z.rn | 0) };
+    b.cal0 = { sf: b.sf, sh: b.sh, hh: b.hh | 0, k: b.fk, d: b.fd, rt: b.rt || 0, rn: b.rn | 0 };
     if (!b.dum && b.played && typeof b.qid === 'string' && b.qid.startsWith('j:')) PF.botCal(b.qid.slice(2), f);
   }
 }
@@ -988,7 +988,7 @@ const MIRROR = { collect: 1, duel: 1 }, MIR_COMMIT = 60, MIR_KILLS = 5;
 const mirOwner = (r) => [...r.clients.values()].find((o) => o.acct === r.mOwner) || null;
 const mirBot = (r) => (r.bots ? [...r.bots.values()].find((b) => !b.dum) : null);
 function mirBots(r, c, list) { if (!r.bots) r.bots = new Map(); for (const [q, tm] of list) { const b = newBot(r, q, 1, tm, r.bots.size); zeroStats(b); r.bots.set(b.id, b); send(c, { t: 'join', ...info(b), bot: 1, ai: b.ai }); } }
-function mirBase(r, c) { const b = mirBot(r) || {}; return { sf: c.sf | 0, sh: c.sh | 0, k: c.fk | 0, d: c.fd | 0, hn: c.mhn | 0, hh: c.mhh | 0, b: { sf: b.sf | 0, sh: b.sh | 0, hh: b.hh | 0, k: b.fk | 0, d: b.fd | 0 } }; }
+function mirBase(r, c) { const b = mirBot(r) || {}; return { sf: c.sf | 0, sh: c.sh | 0, k: c.fk | 0, d: c.fd | 0, hn: c.mhn | 0, hh: c.mhh | 0, b: { sf: b.sf | 0, sh: b.sh | 0, hh: b.hh | 0, k: b.fk | 0, d: b.fd | 0, rt: b.rt || 0, rn: b.rn | 0 } }; }
 function mirrorStart(r, c, kind) {
   if (!c.acct) return toast(c, 'O Modo Espelho precisa de conta.', 1);
   r.mirror = kind; r.mOwner = c.acct; r.name = kind === 'duel' ? 'Duelo Espelho' : 'Sessão de Coleta'; roomsDirty = true;
@@ -1014,7 +1014,7 @@ function mirrorKill(r) {
 function mirrorRound(r, c, b) { // fim de uma ronda do Duelo Espelho: tu vs a tua cópia
   const z = r.m0, key = c.acct, pos = (v) => Math.max(0, v | 0);
   const me = { sf: pos(c.sf - z.sf), sh: pos(c.sh - z.sh), k: pos(c.fk - z.k), d: pos(c.fd - z.d), hn: pos((c.mhn | 0) - z.hn), hh: pos((c.mhh | 0) - z.hh) };
-  const bt = { sf: pos(b.sf - z.b.sf), sh: pos(b.sh - z.b.sh), hh: pos((b.hh | 0) - z.b.hh), k: pos(b.fk - z.b.k), d: pos(b.fd - z.b.d) };
+  const bt = { sf: pos(b.sf - z.b.sf), sh: pos(b.sh - z.b.sh), hh: pos((b.hh | 0) - z.b.hh), k: pos(b.fk - z.b.k), d: pos(b.fd - z.b.d), rt: Math.max(0, (b.rt || 0) - z.b.rt), rn: pos((b.rn | 0) - z.b.rn) };
   const rate = (a, n, min) => (n >= min ? a / n : null), sim = (a, x) => (a === null || x === null ? null : Math.max(0, 1 - Math.abs(a - x) / Math.max(a, x, 0.05)));
   const A = { acc: rate(me.sh, me.sf, 10), hs: rate(me.hh, me.hn, 4), k: me.k, d: me.d }, B = { acc: rate(bt.sh, bt.sf, 10), hs: rate(bt.hh, bt.sh, 4), k: bt.k, d: bt.d };
   const parts = [[0.4, sim(A.acc, B.acc)], [0.25, sim(A.hs, B.hs)], [0.35, (Math.min(me.k, bt.k) + 1) / (Math.max(me.k, bt.k) + 1)]].filter((p) => p[1] !== null);
@@ -1078,6 +1078,7 @@ function botMsg(c, r, m) { // o anfitrião da sala fala pelos bots do deathmatch
       if (s === 1) SOL.seen(b, m, STANCE_H[cr]); else b.trail = null;
       if (s === 1 && !r.over) b.played = true;
       const sf = Math.min(60, Math.max(0, m.sf | 0)); if (sf && pvp(r) && !r.over && !r.wait) { const sh = Math.min(sf, Math.max(0, m.sh | 0)); b.sf += sf; b.sh += sh; b.hh = (b.hh | 0) + Math.min(sh, Math.max(0, m.hh | 0)); } // tiros desde o último estado (precisão do bot)
+      const rn = Math.min(10, Math.max(0, m.rn | 0)); if (rn && pvp(r) && !r.over && !r.wait) { b.rt = (b.rt || 0) + Math.min(3000 * rn, Math.max(0, +m.rt || 0)); b.rn = (b.rn | 0) + rn; } delete m.rt; delete m.rn; // tempo até ao 1.º tiro do bot (ms)
       delete m.sf; delete m.sh; delete m.hh; if (!cr) delete m.cr; toRoom(r, m, c); break;
     }
     case 'ev': if (m.e === 'died') { died(r, b, m); toRoom(r, m, c); } break;
